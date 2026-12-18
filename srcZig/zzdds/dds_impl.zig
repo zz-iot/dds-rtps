@@ -113,7 +113,7 @@ pub fn readerMatchedCount(dr: DDS.DataReader) usize {
 
 // ── ContentFilteredTopic ──────────────────────────────────────────────────────
 // Filtering itself is automatic, at the reader layer, once TypeSupport.get_field
-// is wired (see registerTypeSupport's call site in shape_main.zig)
+// is wired by ShapeTypeTypeSupport.register in shape_main.zig.
 
 pub fn cftTopicDescription(cft: DDS.ContentFilteredTopic) DDS.TopicDescription {
     return cft.as_TopicDescription();

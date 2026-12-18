@@ -999,13 +999,10 @@ pub fn main(init: std.process.Init.Minimal) !void {
     defer dds.destroyParticipant(participant);
     const dp = participant.toDDS();
 
-    var ts_alloc = alloc;
-    dds.registerTypeSupport(dp, "ShapeType", .{
-        .ctx = @ptrCast(&ts_alloc),
-        .compute_key_hash = shape_gen.ShapeType.computeKeyHashFromCdr,
-        .compute_key_hash_key_only = shape_gen.ShapeType.computeKeyHashFromCdrKeyOnly,
-        .get_field = shape_gen.ShapeType.getFieldFromCdr,
-    });
+    if (!shape_gen.ShapeTypeTypeSupport.register(dp, "ShapeType", alloc)) {
+        std.log.err("failed to register ShapeType", .{});
+        std.process.exit(1);
+    }
 
     // Create the base topic (index 0). Additional topics are created inside run functions.
     const base_topic = dp.create_topic(
