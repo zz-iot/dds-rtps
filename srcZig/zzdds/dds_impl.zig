@@ -119,18 +119,6 @@ pub fn cftTopicDescription(cft: DDS.ContentFilteredTopic) DDS.TopicDescription {
     return cft.as_TopicDescription();
 }
 
-// ── TypeSupport ───────────────────────────────────────────────────────────────
-
-pub const TypeSupport = zzdds.dcps.TypeSupport;
-
-pub fn registerTypeSupport(
-    dp: DDS.DomainParticipant,
-    type_name: []const u8,
-    ts: TypeSupport,
-) void {
-    _ = zzdds.registerTypeSupport(dp, type_name, ts);
-}
-
 // ── Nil sentinel helpers ──────────────────────────────────────────────────────
 // All nil entities share the same underlying nil_storage address (NIL_PTR).
 
